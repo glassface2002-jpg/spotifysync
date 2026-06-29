@@ -1,0 +1,31 @@
+# =============================================================================
+# spotify-sync — config.yaml
+# =============================================================================
+# Edit this file to set your music folder and playlist URLs.
+# Spotify credentials go in .env — never put them here.
+
+# Where to store downloaded music
+# Must match the folder your Navidrome (or other player) is watching
+download_dir: /your/music/folder
+
+# Spotify playlist URLs to sync (must be public playlists)
+# Get the URL from Spotify: right-click playlist → Share → Copy link
+playlists:
+  - https://open.spotify.com/playlist/YOUR_PLAYLIST_ID_HERE
+  # - https://open.spotify.com/playlist/ANOTHER_PLAYLIST_ID
+
+# Output folder structure inside download_dir
+# Produces: Artist/Album/Title.opus
+output_format: "{artist}/{album}/{title}.{output-ext}"
+
+# Audio format
+# Use "opus" if your FFmpeg doesn't support MP3 (common on embedded Linux)
+# Use "mp3" if you need maximum compatibility
+# Both work with Navidrome
+audio_format: opus
+
+# Audio bitrate (320k = best quality, 128k = smaller files)
+bitrate: 320k
+
+# Log file path
+log_file: /opt/spotify-sync/logs/sync.log
